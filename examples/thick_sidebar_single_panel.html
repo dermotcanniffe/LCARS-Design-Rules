@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS THICK-SIDEBAR SINGLE PANEL</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<link href="lcars-base.css" rel="stylesheet">
+<!-- Colours: classic look. For the Picard look, link palette-picard.css instead. -->
+<link href="palette-classic.css" rel="stylesheet">
+<style>
+  /* Variant: thick_sidebar_single_panel.
+     Left spine of slabs, top-left elbow, a segmented top arm with the title at the
+     right, and a segmented footer arm. Elements marked data-decor are ornament.
+     Add class="functional" to <body> to hide them. */
+  .frame {
+    display: grid;
+    grid-template-columns: var(--spine) minmax(0, 1fr);
+    grid-template-rows: var(--elbow-h) minmax(0, 1fr) var(--arm);
+  }
+  .elbow   { grid-column: 1; grid-row: 1; }
+  .top-arm { grid-column: 2; grid-row: 1; }
+  .spine   { grid-column: 1; grid-row: 2 / 4; }
+  .canvas  { grid-column: 2; grid-row: 2; }
+  .foot    { grid-column: 2; grid-row: 3; align-self: end; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="elbow tl"></div>
+    <div class="arm top-arm after-l">
+      <div class="seg w-sm"></div>
+      <div class="seg idle w-md"></div>
+      <div class="label">Sector 7</div>
+      <div class="seg grow"></div>
+      <div class="title">System Status</div>
+      <div class="seg cap w-md"></div>
+    </div>
+
+    <nav class="stack spine">
+      <div class="slab active">Overview</div>
+      <div class="slab">Power</div>
+      <div class="slab">Network</div>
+      <div class="slab data">Storage</div>
+      <div class="slab" data-decor>Archive</div>
+      <div class="slab fill"></div>
+    </nav>
+
+    <main class="canvas">
+      <div class="cols">
+        <section>
+          <h2>Subsystems</h2>
+          <div class="numrow"><span class="num">62</span>
+            <div class="bullet"><i class="tab"></i><div class="pill active">Core</div></div></div>
+          <div class="numrow"><span class="num">48</span>
+            <div class="bullet"><i class="tab idle"></i><div class="pill">Network</div></div></div>
+          <div class="numrow"><span class="num">78</span>
+            <div class="bullet"><i class="tab data"></i><div class="pill data">Storage</div></div></div>
+          <div class="numrow" data-decor><span class="num">12</span>
+            <div class="bullet"><i class="tab main"></i><div class="pill main">Backup</div></div></div>
+          <div class="numrow" data-decor><span class="num">07</span>
+            <div class="bullet"><i class="tab idle"></i><div class="pill">Archive</div></div></div>
+        </section>
+        <section>
+          <h2>Telemetry</h2>
+          <div class="row"><span>Core load</span><span class="v">62%</span></div>
+          <div class="meter"><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div>
+          <div class="row"><span>Network</span><span class="v">48%</span></div>
+          <div class="meter"><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+          <div class="row"><span>Storage</span><span class="v">78%</span></div>
+          <div class="meter"><i></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
+          <div class="dots" data-decor><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Runs to the screen edge, so the last segment ends square. -->
+    <div class="arm foot">
+      <div class="seg w-lg"></div>
+      <div class="label" data-decor>Standby</div>
+      <div class="seg idle w-md" data-decor></div>
+      <div class="seg grow"></div>
+    </div>
+  </div>
+</body>
+</html>

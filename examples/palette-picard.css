@@ -1,0 +1,21 @@
+/* Picard look palette (strategy: modern_accent, limit 5).
+   Structure tones are blue-greys. Two accents mark what matters. Values are
+   averages measured from the Picard-era station images in the maintainer's
+   reference set (see docs/references/on-screen-analysis.md), so treat them as
+   close estimates and not production values.
+     light grey-blue  structure and normal text
+     mid grey-blue    idle controls
+     dark grey-blue   dark structure, unlit meter segments
+     orange-red       active control, highlight text, and alerts
+     cyan             data
+   Accent should cover about a tenth of the screen (CLR-05). Alerts reuse the
+   orange-red accent (CLR-04), so this palette has 5 colours. */
+:root {
+  --c-main: #C9D0E0;
+  --c-idle: #82879A;
+  --c-dark: #3C4050;
+  --c-active: #BB634C;
+  --c-alert: #BB634C;
+  --c-data: #41A0BE;
+  --c-ink: #000000;
+}

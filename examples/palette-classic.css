@@ -1,0 +1,18 @@
+/* Classic look palette (strategy: classic_multicolor, limit 8, aim 6 or fewer).
+   tng_classic subset, 5 colours plus black. Meanings:
+     peach    structure and normal text
+     lavender idle controls
+     gold     active control and highlight text
+     periwinkle data
+     rust     alert only
+   --c-dark is the unlit meter segment colour. Here it reuses lavender, so the
+   screen stays at 5 colours. */
+:root {
+  --c-main: #FF9966;
+  --c-idle: #CC99CC;
+  --c-active: #FFCC66;
+  --c-data: #9999FF;
+  --c-alert: #CC6666;
+  --c-dark: #CC99CC;
+  --c-ink: #000000;
+}

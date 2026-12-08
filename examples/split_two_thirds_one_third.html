@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS 2/3 : 1/3 SPLIT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<link href="lcars-base.css" rel="stylesheet">
+<!-- Colours: classic look. For the Picard look, link palette-picard.css instead. -->
+<link href="palette-classic.css" rel="stylesheet">
+<style>
+  /* Variant: split_two_thirds_one_third.
+     Left two thirds: standard left frame (top-left elbow, top and bottom arms) around
+     the primary display. Right third: right-facing elbows (top-right and bottom-right)
+     with a thick right-hand button column. Its thin arms point left and end in pill
+     caps that stop short of the left zone's arms.
+     Elements marked data-decor are ornament. Add class="functional" to <body> to hide them. */
+  .frame {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    column-gap: var(--pad);
+    row-gap: 0;
+  }
+  .zone {
+    display: grid;
+    grid-template-rows: var(--elbow-h) minmax(0, 1fr) var(--elbow-h);
+    column-gap: var(--gap);
+    min-height: 0; min-width: 0;
+  }
+  .zone-left  { grid-template-columns: var(--spine) minmax(0, 1fr); }
+  .zone-right { grid-template-columns: minmax(0, 1fr) var(--spine); }
+
+  .zone .top    { grid-row: 1; align-self: start; }
+  .zone .bottom { grid-row: 3; align-self: end; }
+  .zone .middle { grid-row: 2; }
+
+  .zone-left .spine { grid-column: 1; grid-row: 2 / 4; }
+  .zone-left .elbow.tl { grid-column: 1; grid-row: 1; }
+  .zone-left .top, .zone-left .bottom, .zone-left .middle { grid-column: 2; }
+
+  .zone-right .top, .zone-right .bottom, .zone-right .middle { grid-column: 1; }
+  .zone-right .elbow.tr { grid-column: 2; grid-row: 1; }
+  .zone-right .elbow.br { grid-column: 2; grid-row: 3; }
+  .zone-right .spine { grid-column: 2; grid-row: 2; }
+  .zone-right .middle { padding-right: calc(var(--r-inner) + var(--gap)); }
+</style>
+</head>
+<body>
+  <div class="frame">
+
+    <section class="zone zone-left">
+      <div class="elbow tl"></div>
+      <div class="arm top after-l">
+        <div class="seg w-sm"></div>
+        <div class="seg idle w-md"></div>
+        <div class="seg grow"></div>
+        <div class="title">Execution Stream</div>
+        <div class="seg w-md"></div>
+      </div>
+
+      <nav class="stack spine">
+        <div class="slab active">Stream</div>
+        <div class="slab">History</div>
+        <div class="slab data">Filters</div>
+        <div class="slab fill"></div>
+      </nav>
+      <div class="canvas middle">
+        <div class="row"><span>12:00:01 Task started</span><span class="v">OK</span></div>
+        <div class="row"><span>12:00:04 Reading sensors</span><span class="v">OK</span></div>
+        <div class="row"><span>12:00:09 Writing results</span><span class="v">OK</span></div>
+        <div class="row"><span>12:00:12 Waiting for input</span><span class="v">IDLE</span></div>
+        <div class="dots" data-decor style="margin-top: var(--pad)"><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+      </div>
+
+      <!-- Flush with the zone edge, so it ends square. -->
+      <div class="arm bottom">
+        <div class="seg w-lg"></div>
+        <div class="label" data-decor>Idle</div>
+        <div class="seg grow"></div>
+      </div>
+    </section>
+
+    <section class="zone zone-right">
+      <div class="arm top after-r">
+        <div class="seg cap-l grow"></div>
+        <div class="label">Inspector</div>
+      </div>
+
+      <div class="canvas middle">
+        <h2>Selected</h2>
+        <div class="row"><span>Task</span><span class="v">Run 42</span></div>
+        <div class="row"><span>State</span><span class="v">Active</span></div>
+        <div class="meter"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div>
+        <div class="numrow"><span class="num">12</span>
+          <div class="bullet"><i class="tab"></i><div class="pill active">Retries</div></div></div>
+        <div class="numrow" data-decor><span class="num">03</span>
+          <div class="bullet"><i class="tab idle"></i><div class="pill">Queue</div></div></div>
+      </div>
+      <nav class="stack spine">
+        <div class="slab active">Pause</div>
+        <div class="slab">Retry</div>
+        <div class="slab">Export</div>
+        <div class="slab fill"></div>
+      </nav>
+
+      <div class="arm bottom after-r">
+        <div class="seg cap-l grow"></div>
+        <div class="seg idle w-sm" data-decor></div>
+      </div>
+      <div class="elbow tr"></div>
+      <div class="elbow br"></div>
+    </section>
+
+  </div>
+</body>
+</html>

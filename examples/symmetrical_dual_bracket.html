@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS SYMMETRICAL DUAL BRACKET</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<link href="lcars-base.css" rel="stylesheet">
+<!-- Colours: classic look. For the Picard look, link palette-picard.css instead. -->
+<link href="palette-classic.css" rel="stylesheet">
+<style>
+  /* Variant: symmetrical_dual_bracket.
+     A left frame and a right frame form "[" and "]" around the viewport. Their arms
+     stop at a pill cap on each side of the title. Between them sit 2 to 4 equal
+     module columns, separated by black channels.
+     Elements marked data-decor are ornament. Add class="functional" to <body> to hide them. */
+  :root { --spine: 140px; }
+  .frame {
+    display: grid;
+    grid-template-columns: var(--spine) minmax(0, 1fr) var(--spine);
+    grid-template-rows: var(--elbow-h) minmax(0, 1fr) var(--elbow-h);
+    column-gap: var(--gap);
+  }
+  .elbow.tl { grid-column: 1; grid-row: 1; }
+  .elbow.bl { grid-column: 1; grid-row: 3; }
+  .elbow.tr { grid-column: 3; grid-row: 1; }
+  .elbow.br { grid-column: 3; grid-row: 3; }
+  .spine-l { grid-column: 1; grid-row: 2; }
+  .spine-r { grid-column: 3; grid-row: 2; }
+  .top    { grid-column: 2; grid-row: 1; align-self: start; padding-inline: calc(var(--r-inner) + var(--gap)); }
+  .bottom { grid-column: 2; grid-row: 3; align-self: end;   padding-inline: calc(var(--r-inner) + var(--gap)); }
+  .modules {
+    grid-column: 2; grid-row: 2;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap);
+    padding: var(--pad) calc(var(--r-inner) + var(--gap)); min-height: 0; overflow: auto;
+  }
+  .module { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+  .module .head { /* pill-capped column header */
+    background: var(--c-main); color: var(--c-ink); border-radius: 999px;
+    font-size: var(--fs-sub); font-weight: 700; padding: 6px 18px; text-align: center;
+  }
+  .module .head.alert { background: var(--c-alert); }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="elbow tl"></div>
+    <div class="arm top">
+      <div class="seg w-sm" data-decor></div>
+      <div class="seg cap-r grow"></div>
+      <div class="title">Subsystem Comparison</div>
+      <div class="seg cap-l grow"></div>
+      <div class="seg w-sm" data-decor></div>
+    </div>
+    <div class="elbow tr"></div>
+
+    <nav class="stack spine-l">
+      <div class="slab active">Alpha</div>
+      <div class="slab">Beta</div>
+      <div class="slab data" data-decor>Delta</div>
+      <div class="slab fill"></div>
+    </nav>
+
+    <main class="modules">
+      <section class="module">
+        <div class="head">Alpha</div>
+        <div class="bracket">
+          <div class="row"><span>Load</span><span class="v">62%</span></div>
+          <div class="meter"><i></i><i></i><i></i><i class="off"></i></div>
+          <div class="row"><span>Temp</span><span class="v">41 C</span></div>
+        </div>
+        <div class="bullet"><i class="tab"></i><div class="pill active">Active</div></div>
+        <div class="bullet" data-decor><i class="tab idle"></i><div class="pill">Standby</div></div>
+      </section>
+      <section class="module">
+        <div class="head">Beta</div>
+        <div class="bracket">
+          <div class="row"><span>Load</span><span class="v">48%</span></div>
+          <div class="meter"><i></i><i></i><i class="off"></i><i class="off"></i></div>
+          <div class="row"><span>Temp</span><span class="v">39 C</span></div>
+        </div>
+        <div class="bullet"><i class="tab idle"></i><div class="pill">Idle</div></div>
+        <div class="bullet" data-decor><i class="tab idle"></i><div class="pill">Standby</div></div>
+      </section>
+      <section class="module">
+        <div class="head alert">Gamma</div>
+        <div class="bracket">
+          <div class="row"><span>Load</span><span class="v">91%</span></div>
+          <div class="meter"><i></i><i></i><i></i><i></i></div>
+          <div class="row"><span>Temp</span><span class="v">67 C</span></div>
+        </div>
+        <div class="bullet"><i class="tab"></i><div class="pill alert">Alert</div></div>
+        <div class="bullet" data-decor><i class="tab idle"></i><div class="pill">Standby</div></div>
+      </section>
+    </main>
+
+    <nav class="stack spine-r">
+      <div class="slab active">Gamma</div>
+      <div class="slab">Delta</div>
+      <div class="slab fill"></div>
+    </nav>
+
+    <div class="elbow bl"></div>
+    <div class="arm bottom">
+      <div class="seg cap-r grow"></div>
+      <div class="label">Compare</div>
+      <div class="seg cap-l grow"></div>
+    </div>
+    <div class="elbow br"></div>
+  </div>
+</body>
+</html>

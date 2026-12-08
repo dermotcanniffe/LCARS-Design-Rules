@@ -1,0 +1,39 @@
+# LCARS theme for Home Assistant (colours and flat surfaces only).
+# Install: save under your themes folder (for example /config/themes/lcars.yaml),
+# make sure configuration.yaml has `frontend: themes: !include_dir_merge_named themes`,
+# call the frontend.reload_themes action, then pick "LCARS" on your user profile.
+#
+# A theme cannot draw elbows, pill caps, or force UPPERCASE text. Those need
+# LCARdS cards (recommended) or a custom panel. See docs/home-assistant.md.
+# This file is the fallback for users who do not run HA-LCARS and LCARdS.
+#
+# Palette: tng_classic subset, 4 colours + black. Meanings:
+#   peach    = structure and normal text
+#   gold     = active state and highlight text
+#   lavender = inactive state
+#   rust     = alert only
+# Validate with: python tools/validate_lcars.py examples/home-assistant/lcars-theme.yaml --skip TYP-01,GEO-03
+
+LCARS:
+  # Background and surfaces: flat black, no shadow.
+  primary-background-color: "#000000"
+  lovelace-background: "#000000"
+  card-background-color: "#000000"
+  ha-card-background: "#000000"
+  ha-card-box-shadow: none
+  ha-card-border-radius: 0px
+
+  # Colours with assigned meaning.
+  primary-color: "#FF9966"
+  accent-color: "#FFCC66"
+
+  # Text: one normal colour and one highlight colour.
+  primary-text-color: "#FF9966"
+  secondary-text-color: "#FFCC66"
+  text-primary-color: "#000000"
+
+  # Entity states: gold = active, lavender = inactive.
+  state-active-color: "#FFCC66"
+  state-inactive-color: "#CC99CC"
+  # Alerts use the single reserved alert colour.
+  state-alarm_control_panel-triggered-color: "#CC6666"

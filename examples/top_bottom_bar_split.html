@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS TOP-BOTTOM BAR SPLIT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<link href="lcars-base.css" rel="stylesheet">
+<!-- Colours: classic look. For the Picard look, link palette-picard.css instead. -->
+<link href="palette-classic.css" rel="stylesheet">
+<style>
+  /* Variant: top_bottom_bar_split.
+     Top tier (about 35%): persistent status. Its spine ends in a bottom-left elbow,
+     and that elbow's arm is the upper edge of the divider.
+     Bottom tier (about 65%): live workspace. Its spine starts with a top-left elbow,
+     and that elbow's arm is the lower edge of the divider.
+     The two arms run parallel, 16px apart, and carry labels and buttons.
+     Elements marked data-decor are ornament. Add class="functional" to <body> to hide them. */
+  .frame {
+    display: grid;
+    grid-template-rows: minmax(0, 35fr) 16px minmax(0, 65fr);
+    gap: 0;
+  }
+  .tier {
+    display: grid;
+    grid-template-columns: var(--spine) minmax(0, 1fr);
+    column-gap: var(--gap);
+    min-height: 0;
+  }
+  .tier > .spine { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; }
+  .tier > .main  { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+  .tier > .main > .canvas { flex: 1; padding-left: calc(var(--r-inner) + var(--gap)); }
+  .bottom-tier .main > .canvas { padding-top: var(--pad); }
+  .status-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap) var(--pad); }
+  .top-tier .blkrow { height: 56px; margin-bottom: var(--pad); }
+</style>
+</head>
+<body>
+  <div class="frame">
+
+    <section class="tier top-tier">
+      <nav class="spine">
+        <div class="slab fill"></div>
+        <div class="slab active">Status</div>
+        <div class="slab">Alerts</div>
+        <div class="elbow bl"></div>
+      </nav>
+      <div class="main">
+        <div class="canvas">
+          <div class="blkrow" data-decor>
+            <div class="blk f2">8765</div>
+            <div class="blk idle">1631</div>
+            <div class="blk f3 data">4431-0</div>
+            <div class="blk active">124</div>
+          </div>
+          <div class="status-grid">
+            <div class="row"><span>Core</span><span class="v">Nominal</span></div>
+            <div class="row"><span>Power</span><span class="v">92%</span></div>
+            <div class="row"><span>Network</span><span class="v">Nominal</span></div>
+            <div class="row"><span>Storage</span><span class="v">78%</span></div>
+            <div class="row"><span>Thermal</span><span class="v">Nominal</span></div>
+            <div class="row"><span>Uplink</span><span class="v">Active</span></div>
+          </div>
+        </div>
+        <!-- upper edge of the divider -->
+        <div class="arm after-l">
+          <div class="seg w-md"></div>
+          <div class="label">Systems</div>
+          <div class="seg grow"></div>
+          <div class="seg idle w-sm" data-decor></div>
+          <div class="label hi">Online</div>
+          <div class="seg cap w-md"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="tier bottom-tier">
+      <nav class="spine">
+        <div class="elbow tl"></div>
+        <div class="slab active">Feed 1</div>
+        <div class="slab">Feed 2</div>
+        <div class="slab">Feed 3</div>
+        <div class="slab fill"></div>
+      </nav>
+      <div class="main">
+        <!-- lower edge of the divider -->
+        <div class="arm after-l">
+          <div class="seg w-md"></div>
+          <div class="label">Workspace</div>
+          <div class="seg grow"></div>
+          <div class="seg idle w-xs" data-decor></div>
+          <div class="btn">Live</div>
+        </div>
+        <div class="canvas">
+          <div class="cols">
+            <section>
+              <h2>Live Feed</h2>
+              <div class="meter"><i></i><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div>
+              <div class="row"><span>Throughput</span><span class="v">5 / 7</span></div>
+              <div class="row"><span>Latency</span><span class="v">12 MS</span></div>
+              <div class="dots" data-decor><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i></div>
+            </section>
+            <section>
+              <h2>Channels</h2>
+              <div class="numrow"><span class="num">30</span>
+                <div class="bullet"><i class="tab"></i><div class="pill active">Primary</div></div></div>
+              <div class="numrow"><span class="num">44</span>
+                <div class="bullet"><i class="tab idle"></i><div class="pill">Secondary</div></div></div>
+              <div class="numrow" data-decor><span class="num">06</span>
+                <div class="bullet"><i class="tab data"></i><div class="pill data">Relay</div></div></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

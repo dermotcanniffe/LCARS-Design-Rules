@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS EVEN SPLIT, TWO DISPLAYS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<link href="lcars-base.css" rel="stylesheet">
+<!-- Colours: classic look. For the Picard look, link palette-picard.css instead. -->
+<link href="palette-classic.css" rel="stylesheet">
+<style>
+  /* Variant: even_split_two_displays.
+     Two equal, complete L-frames side by side, each with its own title at the right
+     end of its top arm. One black channel separates them. Each module can hold a
+     different content type.
+     Elements marked data-decor are ornament. Add class="functional" to <body> to hide them. */
+  :root { --spine: 140px; }
+  .frame {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 16px;
+  }
+  .module {
+    display: grid;
+    grid-template-columns: var(--spine) minmax(0, 1fr);
+    grid-template-rows: var(--elbow-h) minmax(0, 1fr) var(--arm);
+    column-gap: var(--gap);
+    row-gap: var(--gap);
+    min-width: 0; min-height: 0;
+  }
+  .module .elbow { grid-column: 1; grid-row: 1; }
+  .module .top   { grid-column: 2; grid-row: 1; align-self: start; }
+  .module .spine { grid-column: 1; grid-row: 2 / 4; }
+  .module .canvas { grid-column: 2; grid-row: 2; }
+  .module .foot  { grid-column: 2; grid-row: 3; }
+</style>
+</head>
+<body>
+  <div class="frame">
+
+    <section class="module">
+      <div class="elbow tl"></div>
+      <div class="arm top after-l">
+        <div class="seg w-sm"></div>
+        <div class="seg grow"></div>
+        <div class="title">Environment</div>
+        <div class="seg cap w-md"></div>
+      </div>
+      <nav class="stack spine">
+        <div class="slab active">Climate</div>
+        <div class="slab">Air</div>
+        <div class="slab data" data-decor>Water</div>
+        <div class="slab fill"></div>
+      </nav>
+      <main class="canvas">
+        <h2>Readings</h2>
+        <div class="row"><span>Temperature</span><span class="v">21 C</span></div>
+        <div class="meter"><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div>
+        <div class="row"><span>Humidity</span><span class="v">48%</span></div>
+        <div class="meter"><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+        <div class="row"><span>Air quality</span><span class="v">Good</span></div>
+        <div class="dots" data-decor style="margin-top: var(--pad)"><i class="on"></i><i></i><i></i><i class="on"></i><i></i></div>
+      </main>
+      <div class="arm foot">
+        <div class="seg w-lg"></div>
+        <div class="seg idle w-sm" data-decor></div>
+        <div class="seg grow"></div>
+      </div>
+    </section>
+
+    <section class="module">
+      <div class="elbow tl"></div>
+      <div class="arm top after-l">
+        <div class="seg w-sm"></div>
+        <div class="seg grow"></div>
+        <div class="title">Vessel Status</div>
+        <div class="seg cap w-md"></div>
+      </div>
+      <nav class="stack spine">
+        <div class="slab active">Overview</div>
+        <div class="slab">Systems</div>
+        <div class="slab fill"></div>
+      </nav>
+      <main class="canvas">
+        <h2>Subsystems</h2>
+        <div class="numrow"><span class="num">92</span>
+          <div class="bullet"><i class="tab"></i><div class="pill active">Core</div></div></div>
+        <div class="numrow"><span class="num">64</span>
+          <div class="bullet"><i class="tab idle"></i><div class="pill">Power</div></div></div>
+        <div class="numrow"><span class="num">31</span>
+          <div class="bullet"><i class="tab data"></i><div class="pill data">Network</div></div></div>
+        <div class="numrow" data-decor><span class="num">08</span>
+          <div class="bullet"><i class="tab main"></i><div class="pill main">Thermal</div></div></div>
+        <div class="numrow"><span class="num">01</span>
+          <div class="bullet"><i class="tab"></i><div class="pill alert">Alert</div></div></div>
+      </main>
+      <div class="arm foot">
+        <div class="seg grow"></div>
+        <div class="seg idle w-sm" data-decor></div>
+        <div class="seg w-md"></div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

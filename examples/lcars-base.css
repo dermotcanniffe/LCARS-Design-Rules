@@ -1,0 +1,196 @@
+/* LCARS base styles shared by the layout templates in this folder.
+   Rules are in ruleset/lcars-ruleset.json. Core profile values.
+
+   Structure lives here. Colours live in a palette file that each template links
+   after this one: palette-classic.css or palette-picard.css. This file uses only
+   the variables those files define:
+     --c-main   frame structure and normal text
+     --c-idle   idle controls
+     --c-active active control and highlight text
+     --c-data   data bars and readings
+     --c-alert  alert only
+     --c-dark   dark structure and unlit meter segments
+     --c-ink    text on a coloured block
+
+   Font sizes: three tiers only (title, sub-header, data).
+
+   Decorative filler (ornament that is not a control or a reading) carries the
+   attribute data-decor. Add class="functional" to <body> to hide it. Keep it on
+   in decorative displays. See rules DEC-01, DEN-02, DEN-03 and INT-03. */
+
+:root {
+  --bg: #000000;
+  --c-text: var(--c-main);
+
+  --spine: 160px;       /* thick leg (GEO-01) */
+  --arm: 28px;          /* thin leg (GEO-01) */
+  --gap: 8px;           /* single channel size (SPC-01) */
+  --cut: 8px;           /* black gap around a title cutout (TYP-05) */
+  --r-outer: 60px;
+  --r-inner: 25px;      /* armpit radius (GEO-04) */
+  --pad: 18px;
+  --elbow-h: calc(var(--arm) * 3);
+
+  --fs-title: 32px;
+  --fs-sub: 20px;
+  --fs-data: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); }
+body {
+  font-family: "Antonio", "Oswald", sans-serif;
+  text-transform: uppercase;
+  color: var(--c-text);
+  font-size: var(--fs-data);
+  letter-spacing: 0.04em;
+}
+body.functional [data-decor] { display: none !important; }
+.frame { height: 100vh; padding: var(--gap); gap: var(--gap); }
+
+/* ---- Elbows -------------------------------------------------------------
+   Two-layer mask: a coloured block, plus a black ::after cutout in the
+   corner opposite the spine. The block is the spine width plus the inner
+   radius wide, and overhangs its grid cell by the inner radius. Put the
+   elbow in the spine's column. Arms that start beside an elbow add
+   .after-l or .after-r so they clear the inner curve. */
+.elbow {
+  position: relative;
+  flex: none;
+  background: var(--c-main);
+  width: calc(100% + var(--r-inner));
+  height: var(--elbow-h);
+}
+.elbow::after {
+  content: "";
+  position: absolute;
+  background: var(--bg);
+  width: calc(100% - var(--spine));
+  height: calc(100% - var(--arm));
+}
+.elbow.tl { border-top-left-radius: var(--r-outer); }
+.elbow.tl::after { right: 0; bottom: 0; border-top-left-radius: var(--r-inner); }
+.elbow.bl { border-bottom-left-radius: var(--r-outer); }
+.elbow.bl::after { right: 0; top: 0; border-bottom-left-radius: var(--r-inner); }
+.elbow.tr { margin-left: calc(-1 * var(--r-inner)); border-top-right-radius: var(--r-outer); }
+.elbow.tr::after { left: 0; bottom: 0; border-top-right-radius: var(--r-inner); }
+.elbow.br { margin-left: calc(-1 * var(--r-inner)); border-bottom-right-radius: var(--r-outer); }
+.elbow.br::after { left: 0; top: 0; border-bottom-right-radius: var(--r-inner); }
+
+/* ---- Arms: thin bars made of segments of different lengths (STR-03) ------
+   A bar that runs off the screen edge ends square. A short segment that
+   stops before the edge keeps a pill cap (GEO-03). Labels sit in black
+   gaps cut out of the bar (TYP-05). */
+.arm { display: flex; align-items: flex-start; gap: var(--cut); height: var(--arm); min-width: 0; }
+.arm.after-l { padding-left: calc(var(--r-inner) + var(--gap)); }
+.arm.after-r { padding-right: calc(var(--r-inner) + var(--gap)); }
+.arm .seg { height: var(--arm); background: var(--c-main); flex: none; }
+.arm .seg.grow { flex: 1; }
+.arm .seg.idle { background: var(--c-idle); }
+.arm .seg.active { background: var(--c-active); }
+.arm .seg.data { background: var(--c-data); }
+.arm .seg.cap { border-radius: 999px; }
+.arm .seg.cap-l { border-radius: 999px 0 0 999px; }
+.arm .seg.cap-r { border-radius: 0 999px 999px 0; }
+.arm .seg.w-xs { width: 24px; }
+.arm .seg.w-sm { width: 48px; }
+.arm .seg.w-md { width: 96px; }
+.arm .seg.w-lg { width: 160px; }
+.arm .label {
+  font-size: var(--fs-sub); font-weight: 700; line-height: var(--arm);
+  white-space: nowrap; flex: none;
+}
+.arm .label.hi { color: var(--c-active); }
+.arm .btn {
+  height: var(--arm); flex: none; border-radius: 999px; padding: 0 18px;
+  background: var(--c-active); color: var(--c-ink);
+  font-size: var(--fs-data); font-weight: 700; line-height: var(--arm);
+}
+.arm .title {
+  font-size: var(--fs-title); font-weight: 700; line-height: var(--arm);
+  white-space: nowrap; flex: none;
+}
+
+/* ---- Spine slabs and buttons ----------------------------------------------- */
+.stack { display: flex; flex-direction: column; gap: var(--gap); min-height: 0; }
+.slab {
+  background: var(--c-idle); color: var(--c-ink);
+  font-size: var(--fs-sub); font-weight: 700;
+  padding: 6px 12px; min-height: 48px;
+  display: flex; align-items: flex-end; justify-content: flex-end;
+  flex: none;
+}
+.slab.active { background: var(--c-active); }
+.slab.main { background: var(--c-main); }
+.slab.data { background: var(--c-data); }
+.slab.fill { flex: 1; background: var(--c-main); }
+
+.pill {
+  background: var(--c-idle); color: var(--c-ink);
+  font-size: var(--fs-sub); font-weight: 700;
+  border-radius: 999px; padding: 0 18px; min-height: 40px;
+  display: flex; align-items: center; justify-content: flex-end;
+}
+.pill.active { background: var(--c-active); }
+.pill.main { background: var(--c-main); }
+.pill.data { background: var(--c-data); }
+.pill.alert { background: var(--c-alert); }
+.pill-grid { display: grid; gap: var(--gap); align-content: start; }
+.pill-grid.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pill-grid.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* A bullet: a flat tab joined to a pill (BTN-01). The most common
+   button shape on the reference screens. */
+.bullet { display: flex; gap: var(--gap); align-items: stretch; min-height: 32px; }
+.bullet .tab { flex: none; width: 28px; background: var(--c-active); }
+.bullet .tab.idle { background: var(--c-idle); }
+.bullet .tab.data { background: var(--c-data); }
+.bullet .tab.main { background: var(--c-main); }
+.bullet .pill {
+  flex: 1; min-height: 32px; font-size: var(--fs-data);
+  border-radius: 0 999px 999px 0;
+}
+.bullet-list { display: grid; gap: var(--gap); align-content: start; }
+
+/* A numeral column: a large reading leads each row of bullets. */
+.numrow { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: var(--gap); align-items: center; }
+.numrow .num { font-size: var(--fs-sub); font-weight: 700; color: var(--c-active); text-align: right; }
+.numrow + .numrow { margin-top: var(--gap); }
+
+/* Colour blocks with a small numeral at the bottom-right (TYP-06, TYP-08). */
+.blkrow { display: flex; gap: var(--gap); height: 64px; min-width: 0; }
+.blk {
+  flex: 1; min-width: 0; background: var(--c-main); color: var(--c-ink);
+  font-size: var(--fs-data); font-weight: 700; padding: 4px 8px;
+  display: flex; align-items: flex-end; justify-content: flex-end;
+}
+.blk.f2 { flex: 2; }
+.blk.f3 { flex: 3; }
+.blk.idle { background: var(--c-idle); }
+.blk.active { background: var(--c-active); }
+.blk.data { background: var(--c-data); }
+.blk.dark { background: var(--c-dark); color: var(--c-text); }
+
+/* ---- Readouts, meters, brackets ---------------------------------------------- */
+.canvas { padding: var(--pad); overflow: auto; min-width: 0; min-height: 0; }
+.canvas h2 { font-size: var(--fs-sub); font-weight: 700; margin-bottom: var(--gap); }
+.row { display: flex; justify-content: space-between; padding: 4px 0; }
+.row .v { color: var(--c-active); }
+.meter { display: flex; gap: var(--gap); height: 20px; margin: 4px 0 var(--pad); }
+.meter i { flex: 1; background: var(--c-data); }
+.meter i.off { background: var(--c-dark); }
+.rail { background: var(--c-main); border-radius: 999px; width: 32px; }
+.dots { display: flex; gap: var(--gap); }
+.dots i { width: 10px; height: 10px; background: var(--c-main); }
+.dots i.on { background: var(--c-active); }
+
+.cols { display: grid; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); gap: var(--pad); min-width: 0; }
+.cols > * { min-width: 0; }
+
+/* A sub-cluster wrapped in vector brackets instead of a box. */
+.bracket { position: relative; padding: 4px 22px; }
+.bracket::before, .bracket::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 8px; background: var(--c-main);
+}
+.bracket::before { left: 0; border-radius: 14px 0 0 14px; }
+.bracket::after { right: 0; border-radius: 0 14px 14px 0; }
