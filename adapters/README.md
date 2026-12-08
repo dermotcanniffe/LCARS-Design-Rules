@@ -7,17 +7,17 @@ An adapter makes one agent tool load the LCARS protocol. Adapters stay thin. The
 Add this repository to the project that needs LCARS UIs, at `.lcars/`. A git submodule keeps it updatable:
 
 ```
-git submodule add <this-repo-url> .lcars
+git submodule add https://github.com/dermotcanniffe/LCARS-Design-Rules.git .lcars
 ```
 
 Pin a release with `git -C .lcars checkout <tag>`. A plain clone or a copied folder also works.
 
-Then copy the adapter for your tool into the project:
+Then connect your tool. Each adapter's README has the steps:
 
-| Tool | Adapter folder | Copy to |
+| Tool | Adapter folder | How it connects |
 | --- | --- | --- |
-| OpenCode | `adapters/opencode/` | `.opencode/skills/lcars-design/` |
-| Kiro | `adapters/kiro/` | `.kiro/steering/` |
+| OpenCode | `adapters/opencode/` | Point `skills` in `opencode.json` at `./.lcars/adapters/opencode`. No copying. |
+| Kiro | `adapters/kiro/` | Copy `lcars-design.md` to `.kiro/steering/`. |
 
 ## Adding an adapter
 

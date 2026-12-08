@@ -11,13 +11,30 @@ A version-controlled source of LCARS visual design rules that AI agents can read
 | `ruleset/lcars-ruleset.schema.json` | JSON Schema for the ruleset. |
 | `examples/` | One HTML template per layout variant, the shared `lcars-base.css`, and two palette files (`palette-classic.css`, `palette-picard.css`). Copy the template, the base file, and one palette. |
 | `tools/validate_lcars.py` | Text-based compliance check. Needs Python 3 only. |
+| `tools/check_adapters.py` | Checks that the OpenCode and Kiro adapters are well formed. |
 | `docs/home-assistant.md` | How to apply the rules in Home Assistant themes and dashboards. |
 | `docs/references/` | Summaries of source material, with attribution. |
 | `adapters/` | Wrappers for OpenCode and Kiro. See `adapters/README.md`. |
 
 ## Use
 
-Add this repository to your project as `.lcars/` and copy the adapter for your agent tool. See `adapters/README.md`.
+### OpenCode
+
+```
+git submodule add https://github.com/dermotcanniffe/LCARS-Design-Rules.git .lcars
+```
+
+Then add this to your project's `opencode.json` and start OpenCode from the project root:
+
+```json
+{ "skills": ["./.lcars/adapters/opencode"] }
+```
+
+Ask for an LCARS interface, or mention `@lcars-design`. Nothing is copied, and `git submodule update --remote .lcars` updates the skill. Steps for updating, pinning a release, and troubleshooting are in `adapters/opencode/README.md`.
+
+### Kiro and other tools
+
+Add the repository as `.lcars/` the same way, then follow `adapters/kiro/README.md`. `adapters/README.md` explains how to add an adapter for another tool.
 
 Check a generated file:
 
