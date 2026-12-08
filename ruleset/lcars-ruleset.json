@@ -1,0 +1,791 @@
+{
+  "$schema": "./lcars-ruleset.schema.json",
+  "ruleset_meta": {
+    "name": "LCARS-UI-Design-Ruleset",
+    "purpose": "Machine-readable layout grammar and geometric constraints for AI agents generating LCARS-style interfaces.",
+    "origin": [
+      "Design grammar derived from the on-screen work of Michael and Denise Okuda (Star Trek: The Next Generation onward).",
+      "LCARS GuideLine by Bracer Jack, as republished at lcars-terminal.de (summarised in docs/references/lcars-terminal-guideline.md).",
+      "The LCARS Manifesto by Bracer Jack, as republished at lcars-terminal.de (summarised in docs/references/lcars-manifesto.md).",
+      "LCARdS design guide (Designing LCARS Screens) by the LCARdS project, derived from an automated analysis of many LCARS screens (summarised in docs/references/lcards-design-guide.md; cited as lcards).",
+      "On-screen reference images supplied by the maintainer (18 stills, prop photos, and recreations). Analysis is in docs/references/on-screen-analysis.md and is cited as screen.",
+      "LCARS Study by Pedro Roscoe for Big Moxi Games, a series history plus a game-UI adaptation (summarised in docs/references/roscoe-lcars-study.md; cited as roscoe).",
+      "Community CSS/implementation references listed under implementation_blueprint.reference_repositories."
+    ],
+    "versioning": "Versioned by git tags and GitHub Releases only. This file carries no version field.",
+    "rule_levels": {
+      "MUST": "Structural rule. Output that breaks it is not recognisable as LCARS. Never break it unless the user explicitly asks for a named variant.",
+      "SHOULD": "Stylistic rule. Follow by default. Break only with a stated reason that the output reports back to the user."
+    },
+    "interface_modes": {
+      "functional": "A person operates the interface to get a task done (controls, forms, tools). Apply every rule. Decoration must never get in the way.",
+      "decorative": "Display-only or ambience (screensavers, wall displays, show-style set dressing). Random scrolling numbers and blinking are acceptable. All structural MUST rules still apply.",
+      "default": "functional. If the user does not say, treat the request as functional and ask only if the choice changes the design."
+    },
+    "variant_policy": "A user may request a deliberate departure (for example gradients, 3D, or a rainbow palette). The agent may comply, must say which rules it is breaking, and must still satisfy every MUST rule not named in the request."
+  },
+  "design_philosophy": {
+    "core_principles": [
+      "Calm, uncluttered visual hierarchy. Avoid visual noise or chaotic blinking unless indicating an active alert.",
+      "Clean, flat, vector look: solid colour blocks with no drop shadows, gradients, bevels, or textures.",
+      "Pure black (#000000) negative space provides structural separation instead of borders.",
+      "The frame bends to fit the content it holds. The content is the reason for the frame."
+    ],
+    "anti_patterns": [
+      "Equal-thickness 90-degree corners (violates the thick-to-thin elbow rule).",
+      "Standard rounded rectangles or cards with thin borders (reads as generic dark mode, not LCARS).",
+      "Dark text placed inside thin structural arms instead of cutting black space out of the bar for uppercase text.",
+      "Overlapping inner content with the inner curve radius ('armpit') of an elbow.",
+      "Rounded caps used decoratively in the middle of a bar, or on shapes that do not terminate anything.",
+      "Multi-colour palettes with colours that have no assigned meaning.",
+      "Many font sizes, or many font families, on one screen.",
+      "Elements positioned off the spacing grid."
+    ]
+  },
+  "rules": [
+    {
+      "id": "GEO-01",
+      "level": "MUST",
+      "statement": "Every 90-degree elbow joins a thick leg to a thin leg. The two legs are never equal thickness.",
+      "parameters": { "thick_px": [140, 180], "thin_px": [24, 32] },
+      "source": "ruleset; guideline; screen"
+    },
+    {
+      "id": "GEO-02",
+      "level": "MUST",
+      "statement": "The swept elbow keeps its shape. Do not distort it or replace it with a plain rounded rectangle.",
+      "source": "guideline"
+    },
+    {
+      "id": "GEO-03",
+      "level": "MUST",
+      "statement": "A rounded cap terminates a bar that ends inside the screen, or forms a standalone button. Caps do not appear mid-bar. A bar that runs off the screen edge ends square, and a short bar or pill that stops short of the edge keeps its round cap. Use border-radius: 999px for pill caps.",
+      "source": "ruleset; guideline; lcards; screen"
+    },
+    {
+      "id": "GEO-04",
+      "level": "MUST",
+      "statement": "Keep inner content clear of the elbow's inner radius (the 'armpit').",
+      "parameters": { "default_px": 25, "range_px": [15, 30] },
+      "source": "ruleset"
+    },
+    {
+      "id": "GEO-05",
+      "level": "SHOULD",
+      "statement": "Segment a frame only as far as the number of options the screen offers. Otherwise keep the bar continuous.",
+      "source": "guideline"
+    },
+    {
+      "id": "SPC-01",
+      "level": "MUST",
+      "statement": "Separate adjacent blocks with black channels of one gap value. Use no borders for separation.",
+      "parameters": { "default_px": 8, "range_px": [4, 12] },
+      "source": "ruleset; screen (default raised from 6px to 8px)"
+    },
+    {
+      "id": "SPC-02",
+      "level": "SHOULD",
+      "statement": "Align every element to an invisible grid with two spacing constants: the main-frame spacing and the frame's own segment spacing. Exceptions are only the top row of main buttons and text spacing.",
+      "source": "guideline"
+    },
+    {
+      "id": "FLT-01",
+      "level": "MUST",
+      "statement": "The page background is #000000.",
+      "source": "ruleset"
+    },
+    {
+      "id": "FLT-02",
+      "level": "MUST",
+      "statement": "No box-shadow, text-shadow, filter drop-shadow, or 1px wireframe borders.",
+      "source": "ruleset"
+    },
+    {
+      "id": "FLT-03",
+      "level": "SHOULD",
+      "statement": "No linear-gradient, radial-gradient, or emboss effects by default. This is a SHOULD because both source documents accept gradients or shading when they are not a visual distraction (the guideline cites screensavers). Use them only on explicit user request.",
+      "source": "ruleset; guideline; manifesto"
+    },
+    {
+      "id": "BTN-01",
+      "level": "SHOULD",
+      "statement": "The standard button is a rounded rectangle (pill). When its label is too long, do not stretch the pill past a normal button ratio. Switch to a variant that suits the neighbouring elements, such as a flat-ended bar with a half-round cap on one end.",
+      "source": "manifesto; screen"
+    },
+    {
+      "id": "BTN-02",
+      "level": "SHOULD",
+      "statement": "Buttons inside one frame share one style and do not stand out from each other. Different frames may use different button variants.",
+      "source": "manifesto"
+    },
+    {
+      "id": "FRM-01",
+      "level": "SHOULD",
+      "statement": "Make the frame segments themselves the buttons instead of adding separate buttons inside a frame. Add separate buttons only where a segment is too thin to press (under the 40px minimum button height).",
+      "parameters": { "min_button_height_px": 40 },
+      "source": "manifesto; roscoe"
+    },
+    {
+      "id": "FRM-02",
+      "level": "SHOULD",
+      "statement": "A frame must do work. An otherwise empty frame with blank space is fine if the frame itself carries the controls. A frame that only labels a category is wasted.",
+      "source": "manifesto"
+    },
+    {
+      "id": "INT-01",
+      "level": "MUST",
+      "statement": "Adding controls to a displayed screen must not move any existing control. If it would, open a new screen instead.",
+      "source": "manifesto"
+    },
+    {
+      "id": "INT-02",
+      "level": "SHOULD",
+      "statement": "A new task gets a new screen. Do not rearrange a screen while the user works on it.",
+      "source": "manifesto"
+    },
+    {
+      "id": "INT-03",
+      "level": "SHOULD",
+      "statement": "Show only what the user needs. Pick sensible defaults and detect what the system can detect, so the user does only what the computer cannot do. Do not hide control to fake simplicity.",
+      "source": "manifesto"
+    },
+    {
+      "id": "DEC-01",
+      "level": "SHOULD",
+      "statement": "In functional mode, decorative ornaments (scrolling numbers, blinkers, filler bars) are allowed only if they never get in the way of operation. Keep them out of the controls' area and make them easy to switch off.",
+      "source": "manifesto"
+    },
+    {
+      "id": "CLR-04",
+      "level": "SHOULD",
+      "statement": "Reserve red for alert and warning states. Do not use it for ordinary structure.",
+      "source": "roscoe"
+    },
+    {
+      "id": "TYP-06",
+      "level": "SHOULD",
+      "statement": "Button text sits inside its coloured shape, aligned to the bottom-right or centred. Non-button text on black panels is centred or left-aligned.",
+      "source": "roscoe; ruleset; screen"
+    },
+    {
+      "id": "STA-01",
+      "level": "SHOULD",
+      "statement": "Define distinct inactive, hover/focus, and active states for every interactive element. Show the difference with a brighter or shifted tint, not a shadow or glow, and keep the shape flat. Fade state changes gently.",
+      "source": "roscoe (which also allows a subtle glow); this repository (tint only, to stay consistent with FLT-02)"
+    },
+    {
+      "id": "ICO-01",
+      "level": "SHOULD",
+      "statement": "Icons are flat vector shapes in the same visual language as the frame. Use 24px for regular icons and 32px for key functional indicators.",
+      "source": "roscoe"
+    },
+    {
+      "id": "HIE-01",
+      "level": "SHOULD",
+      "statement": "In functional mode, leave dead space on purpose. Emphasise functional areas (commands, status) by colour and size. Decorative and informational areas play a supporting role. In decorative mode DEN-03 applies instead.",
+      "source": "roscoe; manifesto"
+    },
+    {
+      "id": "INT-04",
+      "level": "SHOULD",
+      "statement": "Make interactive elements visibly different from non-interactive ones, through filled shapes or tint differences rather than wireframe borders. Use one consistent shape language for pressable areas.",
+      "source": "roscoe; this repository (no wireframe borders, per FLT-02)"
+    },
+    {
+      "id": "INT-05",
+      "level": "SHOULD",
+      "statement": "Similar actions give the same feedback everywhere. Use the same fonts, colours, and interactive cues across every panel and device.",
+      "source": "roscoe"
+    },
+    {
+      "id": "GEO-06",
+      "level": "SHOULD",
+      "statement": "Use one corner radius per role across the whole interface. Keep straight accent bars at a uniform thickness and length pattern. Repeat shapes, angles, and colour blocks across panels for cohesion.",
+      "source": "roscoe"
+    },
+    {
+      "id": "STR-01",
+      "level": "SHOULD",
+      "statement": "Build the screen from self-contained modules on a grid, so a module can be replaced or extended without changing the others. Transitions between modules should look seamless.",
+      "source": "roscoe"
+    },
+    {
+      "id": "SND-01",
+      "level": "SHOULD",
+      "statement": "Sound is optional. Keep it short and unobtrusive, and provide a way to mute it.",
+      "source": "manifesto; this repository (mute control)"
+    },
+    {
+      "id": "TYP-01",
+      "level": "MUST",
+      "statement": "All headers, labels, buttons, and status tags render in UPPERCASE.",
+      "source": "ruleset"
+    },
+    {
+      "id": "TYP-02",
+      "level": "MUST",
+      "statement": "Use one font family per screen. Prefer a condensed sans-serif (Antonio, Oswald, Swiss 911).",
+      "source": "ruleset; guideline"
+    },
+    {
+      "id": "TYP-03",
+      "level": "MUST",
+      "statement": "Use exactly three font sizes: main title (application name or current activity), sub-header (main buttons and content sub-headers), normal data (numbers and content detail).",
+      "source": "guideline"
+    },
+    {
+      "id": "TYP-04",
+      "level": "SHOULD",
+      "statement": "Text uses two colours: one for normal display and one to highlight the data currently being processed.",
+      "source": "guideline"
+    },
+    {
+      "id": "TYP-05",
+      "level": "MUST",
+      "statement": "Headers sit directly on #000000, interrupting a horizontal bar with a black gap on each side.",
+      "parameters": { "default_px": 8, "range_px": [6, 10] },
+      "source": "ruleset; screen"
+    },
+    {
+      "id": "CLR-01",
+      "level": "MUST",
+      "statement": "Pick one palette strategy (single_hue, modern_accent, or classic_multicolor). Count every colour on a screen, tints and shades included and #000000 excluded. The limit is 5 for single_hue and modern_accent, and 8 for classic_multicolor, where 6 or fewer is the aim. Each colour needs a meaning (CLR-02).",
+      "parameters": { "max_colours": { "single_hue": 5, "modern_accent": 5, "classic_multicolor": 8 }, "classic_aim": 6 },
+      "source": "ruleset; guideline; screen (limit for classic_multicolor raised from 5 after measuring production panels)"
+    },
+    {
+      "id": "CLR-02",
+      "level": "SHOULD",
+      "statement": "Give every colour in use a meaning (for example idle, normal operation, real-time operation, text) and use it consistently. A fifth colour needs a stated meaning.",
+      "source": "guideline"
+    },
+    {
+      "id": "CLR-03",
+      "level": "SHOULD",
+      "statement": "When unsure, use a single hue with up to five tints and shades. A monotone screen is better than an incoherent multi-colour one.",
+      "source": "guideline"
+    },
+    {
+      "id": "ANI-01",
+      "level": "SHOULD",
+      "statement": "For decorative animation, animate with code, not fixed loops. Generate scrolling numbers randomly, run independent animations on independent timers with different durations, and avoid all animations restarting together.",
+      "source": "guideline"
+    },
+    {
+      "id": "ANI-03",
+      "level": "SHOULD",
+      "statement": "Transitions that signal interface change are simple and snappy: a fade in and a fade out, not a cross-fade. A full transition sequence stays under 1 second, and shorter is better. Treat transition animation as optional.",
+      "parameters": { "max_ms": 1000 },
+      "source": "manifesto"
+    },
+    {
+      "id": "ANI-02",
+      "level": "SHOULD",
+      "statement": "Keep motion calm. Blink or flash only to signal an active alert or a highlighted state change.",
+      "source": "ruleset"
+    },
+    {
+      "id": "ACC-01",
+      "level": "SHOULD",
+      "statement": "Respect prefers-reduced-motion by disabling scrolling and flashing animations. Keep text contrast against its background at WCAG AA or better.",
+      "source": "this repository"
+    },
+    {
+      "id": "GEO-07",
+      "level": "SHOULD",
+      "statement": "Facing sweeps (a header pair, or a left and a right sweep) are the signature LCARS shape. A lone elbow in a corner is rarer.",
+      "source": "lcards; screen"
+    },
+    {
+      "id": "STR-02",
+      "level": "SHOULD",
+      "statement": "Frame the main display with an open sweep: thin bars that run along the top, down one side, and back along the bottom, open on the far side. Classic screens put a thin sweep inside a thick one. Use a fully closed or double frame only when asked.",
+      "source": "lcards"
+    },
+    {
+      "id": "STR-03",
+      "level": "SHOULD",
+      "statement": "Break long bars into segments of different lengths, separated by small black gaps. A segment may carry a small label or number.",
+      "source": "lcards; screen"
+    },
+    {
+      "id": "STR-04",
+      "level": "SHOULD",
+      "statement": "A sweep's vertical bar is at least as wide as the column it frames. Close a narrower column with a segmented bar instead of a sweep.",
+      "source": "lcards"
+    },
+    {
+      "id": "TYP-07",
+      "level": "SHOULD",
+      "statement": "Use one main title, large, at the top right or in the cutout of the top bar, in the accent colour or white. A dim subtitle may sit at the bottom right. Classic titles often read NAME • NUMBER.",
+      "source": "lcards; screen"
+    },
+    {
+      "id": "TYP-08",
+      "level": "SHOULD",
+      "statement": "Right-align labels, usually at the bottom right of their block, and right-align numbers in columns. In functional mode every number is a real reading with a label. Code-like numbers as texture belong to decorative mode.",
+      "source": "lcards; this repository (functional mode limit, per INT-03)"
+    },
+    {
+      "id": "CLR-05",
+      "level": "SHOULD",
+      "statement": "Keep the accent colour sparse. In the Picard look about a tenth of the screen is accent and the rest is black and structure tones. A block stays a structure colour unless it means something. Classic screens carry more colour.",
+      "parameters": {
+        "picard_accent_share": 0.1
+      },
+      "source": "lcards; screen"
+    },
+    {
+      "id": "CLR-06",
+      "level": "SHOULD",
+      "statement": "Colour a control by its state, using the colours of the theme, and set no colour by hand on each control. Decorative parts such as sweeps, bars, and code blocks take hand-picked roles from the palette.",
+      "source": "lcards"
+    },
+    {
+      "id": "DEN-01",
+      "level": "SHOULD",
+      "statement": "Keep small parts at a fixed size and let only the main display flex. Give blocks, pills, and bars fixed pixel tracks. Equal flexible tracks turn small parts into large slabs.",
+      "source": "lcards"
+    },
+    {
+      "id": "DEN-02",
+      "level": "SHOULD",
+      "statement": "In decorative mode, use many small parts: about 50 to 90 blocks, pills, and bars on a full screen, and 25 to 45 on a portrait panel about 600px wide. Under about 30 reads as a web dashboard painted in LCARS colours. In functional mode, density comes only from real controls and readings (INT-03).",
+      "parameters": {
+        "full_screen": [
+          50,
+          90
+        ],
+        "portrait_panel": [
+          25,
+          45
+        ]
+      },
+      "source": "lcards; this repository (mode limit); screen"
+    },
+    {
+      "id": "DEN-03",
+      "level": "SHOULD",
+      "statement": "In decorative mode, leave no empty region larger than about a tenth of the screen, and about a sixth of the screen as plain black spread out as gaps. Fill space with structure: blocks, a number cascade, or a segmented bar.",
+      "parameters": {
+        "max_empty_region_share": 0.1,
+        "plain_black_share": 0.167
+      },
+      "source": "lcards; this repository (mode limit); screen"
+    },
+    {
+      "id": "DEN-04",
+      "level": "SHOULD",
+      "statement": "Use three or four size tiers: one large display, one large title, small blocks and pills, and tiny labels, ticks, and codes. Avoid medium-large elements. Functional mode keeps to the three font sizes of TYP-03.",
+      "source": "lcards"
+    },
+    {
+      "id": "ANI-04",
+      "level": "SHOULD",
+      "statement": "At rest, only small things move (ticking numbers, a dot row, a scanning line), about a twentieth of the screen at a time. Animate entrances once, not continuously. Show state by colour in place and do not move elements to show state.",
+      "source": "lcards"
+    },
+    {
+      "id": "ANI-05",
+      "level": "SHOULD",
+      "statement": "An alert changes the whole screen at once: recolour everything in place, and add an alert symbol overlay if needed. Do not make every card flash.",
+      "source": "lcards"
+    }
+  ],
+  "geometric_invariants": {
+    "thick_to_thin_elbow_rule": {
+      "description": "Every 90-degree swept corner (elbow) transitions between a thick vertical spine and a thin horizontal arm, or the reverse.",
+      "thick_spine_width_px": 160,
+      "thin_arm_height_px": 28,
+      "outer_border_radius_px": 60,
+      "inner_armpit_radius_px": 25
+    },
+    "spacing_constants": {
+      "block_gap_px": {
+        "default": 8,
+        "range": [4, 12],
+        "usage": "Uniform black gap separating stacked sidebar slabs or segmented horizontal bar blocks."
+      },
+      "canvas_padding_px": {
+        "range": [12, 24],
+        "usage": "Uniform clearance between the inner edge of the structural frame and the active data canvas."
+      },
+      "safe_zone_offset": "Content inside an elbow-framed region stays clear of inner_armpit_radius_px."
+    },
+    "terminators_and_caps": {
+      "pill_cap": "border-radius: 999px. Use on standalone buttons and unanchored horizontal arm ends.",
+      "flush_cut": "border-radius: 0. Use where segments abut another structural block across a block gap.",
+      "brackets": "Curved left and right parenthesis-style vector endcaps that group internal data clusters without full boxes."
+    }
+  },
+  "typography_and_color": {
+    "typography": {
+      "font_families": ["Antonio", "Swiss 911", "Oswald", "sans-serif"],
+      "casing": "UPPERCASE on all headers, labels, buttons, and status tags.",
+      "size_tiers": ["main_title", "sub_header", "normal_data"],
+      "text_colors": ["normal", "highlight"],
+      "title_cutout_pattern": "Headers sit directly on #000000, interrupting a horizontal bar with a black gap on the left and right."
+    },
+    "palettes": {
+      "canvas_background": "#000000",
+      "max_colors_per_frame": 5,
+      "max_colors_by_strategy": { "single_hue": 5, "modern_accent": 5, "classic_multicolor": 8 },
+      "presets": {
+        "tng_classic": {
+          "peach": "#FF9966",
+          "gold": "#FFCC66",
+          "lavender": "#CC99CC",
+          "periwinkle": "#9999FF",
+          "rust": "#CC6666",
+          "amber": "#FF9900"
+        },
+        "voyager_cool": {
+          "ice_blue": "#99CCFF",
+          "violet": "#CC99CC",
+          "apricot": "#FFAA66",
+          "teal": "#66CCCC",
+          "gold": "#FFCC66"
+        },
+        "picard_25c": {
+          "crimson": "#CC4444",
+          "amber": "#FF9933",
+          "slate_blue": "#6688CC",
+          "warm_grey": "#9999AA",
+          "gold": "#FFCC66"
+        }
+      },
+      "preset_note": "tng_classic lists 6 colours and is a classic_multicolor palette, so a screen may use all 6 with one meaning each. voyager_cool and picard_25c have 5 each.",
+      "colour_roles": {
+        "main_structure": "Sweeps, frame bars, the most important frame.",
+        "secondary_structure": "Block columns and side bars.",
+        "dark_structure": "Inner frames, inactive blocks, tabs.",
+        "accent": "What is on, selected, or needs attention. Use sparingly.",
+        "data": "Readings, schematic lines, gauges. A deliberate pick from the palette that reads on the structure colours.",
+        "alert": "Alert states only (see CLR-04).",
+        "text_on_role": "Labels on a coloured block take that role's paired text colour."
+      },
+      "strategies": {
+        "classic_multicolor": "TNG to Voyager style: several pastel hues (pink, purple, orange, yellow, blue) on black, each with an assigned meaning.",
+        "modern_accent": "Picard style: up to 3 greys plus one accent (yellow, orange, or cyan) to highlight the elements that matter. Red marks alerts.",
+        "single_hue": "One main colour, swapped freely (yellow, orange, cyan, lilac), with up to 5 tints and shades."
+      }
+    }
+  },
+  "layout_variants": [
+    {
+      "id": "thick_sidebar_single_panel",
+      "name": "Thick-Sidebar Single Panel (PADD / Console)",
+      "use_cases": ["Focused tools", "Logs", "Detail views", "Single-chart telemetry"],
+      "proportions": {
+        "left_spine": "15% - 25% (140px - 180px)",
+        "main_canvas": "75% - 85%"
+      },
+      "structure": {
+        "frame": "Left-anchored L-frame (top-left elbow) or U-frame (top-left and bottom-left elbows).",
+        "left_spine": "Vertical stack of rectangular action/status slabs separated by block gaps.",
+        "top_arm": "Thin horizontal bar extending right, interrupted by the main uppercase page title, terminating in a pill cap.",
+        "bottom_arm": "Optional thin horizontal footer bar enclosing the viewport."
+      },
+      "template": "examples/thick_sidebar_single_panel.html"
+    },
+    {
+      "id": "top_bottom_bar_split",
+      "name": "Top-Bar : Bottom-Bar Split (Two-Tier Bridge Display)",
+      "use_cases": ["Separating persistent controls/status (top) from live workspace/feeds (bottom)"],
+      "proportions": {
+        "top_tier_height": "30% - 40%",
+        "divider_bridge_gap": "12px - 20px",
+        "bottom_tier_height": "60% - 70%"
+      },
+      "structure": {
+        "top_tier": "Left spine descends into a bottom-left elbow. Its thin horizontal arm forms the upper edge of the central divider.",
+        "bottom_tier": "Left spine begins with a top-left elbow. Its thin horizontal arm forms the lower edge of the central divider, descending into the main workspace.",
+        "divider_details": "Parallel horizontal arms often embed inline pill buttons, numeric readouts, or segmented progress bars."
+      },
+      "template": "examples/top_bottom_bar_split.html"
+    },
+    {
+      "id": "split_one_third_two_thirds",
+      "name": "1/3 : 2/3 Asymmetric Split (Controls + Primary Canvas)",
+      "use_cases": ["Dashboards with multi-column button matrices or status grids alongside a primary visualization"],
+      "proportions": {
+        "left_zone": "33.3% - 40%",
+        "right_zone": "60% - 66.7%"
+      },
+      "structure": {
+        "left_zone": "Framed by top-left and bottom-left elbows. Holds 2-3 column pill-button grids or compact telemetry tables.",
+        "right_zone": "Shares top and bottom horizontal arms, or is anchored on the far right by a thin vertical rail (24px-40px) framing charts or schematics."
+      },
+      "template": "examples/split_one_third_two_thirds.html"
+    },
+    {
+      "id": "split_two_thirds_one_third",
+      "name": "2/3 : 1/3 Asymmetric Split (Primary Workspace + Auxiliary Rail)",
+      "use_cases": ["Agent execution streams", "Media/schematic inspection with right-hand inspector controls"],
+      "proportions": {
+        "left_zone": "66.7%",
+        "right_zone": "33.3%"
+      },
+      "structure": {
+        "left_zone": "Standard left thick-to-thin frame holding the primary display.",
+        "right_zone": "Anchored by right-facing elbows (top-right and bottom-right) with a thick right-hand button column (140px-180px) and thin arms pointing left, terminating in pill caps short of the left zone's arms."
+      },
+      "template": "examples/split_two_thirds_one_third.html"
+    },
+    {
+      "id": "even_split_two_displays",
+      "name": "Even 50:50 Split (Two Paired Displays)",
+      "use_cases": [
+        "Two related systems side by side, such as environment and vessel status",
+        "A subject and its comparison",
+        "Two modules of equal importance"
+      ],
+      "proportions": {
+        "left_zone": "50%",
+        "right_zone": "50%",
+        "channel_between": "12px - 20px"
+      },
+      "structure": {
+        "frame": "Two complete, equal frames side by side. Each is its own L-frame: a left spine, a top-left elbow, and a thin top arm. Each holds one display.",
+        "titles": "Each module has its own title in the cutout at the right end of its top arm.",
+        "divider": "One black channel between the modules. No shared spine and no border.",
+        "variation": "Each module may hold a different content type, for example a map on one side and a schematic on the other."
+      },
+      "template": "examples/even_split_two_displays.html"
+    },
+    {
+      "id": "symmetrical_dual_bracket",
+      "name": "Symmetrical Dual-Bracket / Multi-Column Grid",
+      "use_cases": ["Side-by-side subsystem comparisons", "Multi-agent status monitors", "Sensor arrays"],
+      "proportions": {
+        "columns": "2 to 4 equal or weighted vertical tracks"
+      },
+      "structure": {
+        "outer_frame": "Opposing left and right vertical frames forming '[' and ']' brackets around the viewport.",
+        "inner_modules": "Repeating vertical pill-capped columns divided by 4px-8px black channels. Sub-clusters are wrapped in LCARS vector brackets."
+      },
+      "template": "examples/symmetrical_dual_bracket.html"
+    }
+  ],
+  "era_styles": {
+    "note": "Summary from the Roscoe study. The author sets these out as a series history, so treat them as guidance on mood and not as exact specifications.",
+    "tng": "Black background with pastel pill buttons (yellow, orange, purple, blue). Flat, touch-panel look.",
+    "ds9_voyager": "Mostly unchanged from TNG. Voyager uses slightly darker tones and tighter layouts. Cardassian consoles are the contrast case: harsher, angular, industrial. They are not LCARS.",
+    "tng_films": "Glossier, sharper, more detail. An early sign of the later glass-UI trend.",
+    "discovery_snw": "3D holographic elements alongside LCARS, higher resolution, animated transitions, darker colours, red warnings, glitch effects on faulty consoles.",
+    "picard": "Sleek and high contrast, transparency and HUD overlays, sections that appear and disappear. Restrained colour, as in the modern_accent strategy.",
+    "lower_decks": "Deliberate throwback to the flat, colourful TNG look."
+  },
+  "profiles": {
+    "note": "A profile is a named set of parameter overrides. The default is core. A profile applies only when the user or the target platform asks for it, and everything it does not override stays as in core.",
+    "default": "core",
+    "core": {
+      "description": "The values in geometric_invariants and the rules above. Suited to screens that look like the on-screen computer."
+    },
+    "touch_game_ui": {
+      "description": "Touch and game UI adaptation from the Roscoe study. Larger targets and looser spacing. Gradients are allowed, as the study uses subtle ones.",
+      "source": "roscoe",
+      "min_button_px": { "width": 80, "height": 40 },
+      "corner_radius_px": [10, 15],
+      "button_inner_padding_px": [10, 15],
+      "major_component_spacing_px": 20,
+      "font_sizes_px": { "button_label": [16, 18], "informational_text": 14 },
+      "icon_px": { "regular": 24, "key": 32 },
+      "overrides": ["SPC-01", "FLT-03", "GEO-03"],
+      "caution": "Its 10-15px corner radius replaces full pill caps, and its 20px spacing replaces the 8px gap. Apply the profile as a whole and do not mix it with core values."
+    }
+  },
+  "looks": {
+    "note": "Two broad looks from the LCARdS design guide. Most rules apply to both. The look mostly comes from the palette and the thickness of the frames.",
+    "picard": {
+      "structure": "Thin frames in a few dark, muted tones.",
+      "colour": "Mostly black and structure tones with a little accent.",
+      "buttons": "Small square blocks with code numbers, and pills at the edges.",
+      "main_display": "Line-drawn schematic inside an open sweep.",
+      "palette_strategy": "modern_accent",
+        "palette_file": "examples/palette-picard.css"
+    },
+    "classic": {
+      "structure": "Thick blocks of colour.",
+      "colour": "Several pastel colours at once.",
+      "buttons": "Grids of rounded pills, led by big numbers.",
+      "main_display": "Content inside a bracket or sweep frame.",
+      "palette_strategy": "classic_multicolor",
+        "palette_file": "examples/palette-classic.css"
+    }
+  },
+  "screen_archetypes": {
+    "note": "Finer-grained screen shapes from the LCARdS design guide. Any archetype works in either look. Pick one, then fill its areas. layout_variants above are coarser and remain the default starting point when a template exists.",
+    "source": "lcards",
+    "items": [
+      {
+        "id": "display_with_side_columns",
+        "name": "Display with side columns",
+        "good_for": "One main system with controls around it",
+        "grid_template_areas": [
+          "pills top top top",
+          "pills left main right",
+          "pills left strip right"
+        ]
+      },
+      {
+        "id": "display_over_controls",
+        "name": "Display over controls",
+        "good_for": "A wide display with a dense control deck under it",
+        "grid_template_areas": [
+          "head head",
+          "display display",
+          "deck1 deck2"
+        ]
+      },
+      {
+        "id": "wings",
+        "name": "Wings",
+        "good_for": "Two related halves around a shared centre",
+        "grid_template_areas": [
+          "head head head",
+          "lwing centre rwing"
+        ]
+      },
+      {
+        "id": "switchable_display",
+        "name": "Switchable display",
+        "good_for": "Several systems on one screen, one at a time. A selector strip swaps the centre while the frame stays.",
+        "grid_template_areas": [
+          "head head head",
+          "left main right",
+          "sel sel sel"
+        ]
+      },
+      {
+        "id": "master_systems_display",
+        "name": "Master systems display",
+        "good_for": "A whole ship, house, or floor as a schematic with routed callouts to readings",
+        "grid_template_areas": [
+          "head head head",
+          "calll msd callr",
+          "foot foot foot"
+        ]
+      },
+      {
+        "id": "portrait_panel",
+        "name": "Portrait panel",
+        "good_for": "Phones and wall tablets mounted upright",
+        "grid_template_areas": [
+          "title",
+          "main",
+          "gauges",
+          "controls"
+        ]
+      },
+      {
+        "id": "tile_wall",
+        "name": "Tile wall",
+        "good_for": "Many similar things at once: cameras, rooms, sensors",
+        "grid_template_areas": [
+          "head head head",
+          "t1 t2 t3",
+          "t4 t5 t6"
+        ]
+      },
+      {
+        "id": "data_screen",
+        "name": "Data screen",
+        "good_for": "One large display with data rows above it",
+        "grid_template_areas": [
+          "sweep data title",
+          "side band band",
+          "side display display"
+        ]
+      },
+      {
+        "id": "sweep_console",
+        "name": "Sweep console",
+        "good_for": "A control panel: thick header sweep, sidebar, button groups",
+        "grid_template_areas": [
+          "head head head",
+          "side pills readout",
+          "foot foot foot"
+        ]
+      },
+      {
+        "id": "bracket_screen",
+        "name": "Bracket screen",
+        "good_for": "A readout or a document: capped top and bottom bars, a numbered sidebar",
+        "grid_template_areas": [
+          "top top",
+          "side main",
+          "bottom bottom"
+        ]
+      },
+      {
+        "id": "list",
+        "name": "List",
+        "good_for": "Rosters, schedules, logs: rows of text under a split header",
+        "grid_template_areas": [
+          "head head",
+          "list numbers",
+          "pills pills"
+        ]
+      }
+    ]
+  },
+  "scale_targets": {
+    "note": "Targets to aim near, not limits. They come from the LCARdS author's automated analysis of reference screens at 1600px wide, so treat them as guidance for the decorative look.",
+    "source": "lcards",
+    "block_px_at_1600_wide": {
+      "width": 64,
+      "height": 24
+    },
+    "label_font_px_in_24px_block": [
+      13,
+      14
+    ],
+    "title_height_share_of_screen": {
+      "picard": [
+        0.03,
+        0.04
+      ],
+      "classic": [
+        0.06,
+        0.07
+      ]
+    },
+    "title_font_px": {
+      "picard": [
+        36,
+        48
+      ],
+      "classic": [
+        56,
+        80
+      ]
+    },
+    "accent_share_picard": 0.1,
+    "moving_share_at_rest": 0.05,
+    "edge_column_share_of_width": {
+      "picard": [
+        0.04,
+        0.09
+      ],
+      "classic_sidebar": [
+        0.08,
+        0.12
+      ]
+    }
+  },
+  "implementation_blueprint": {
+    "layout_engine": "CSS Grid with explicit tracks for thick spines, thin arms, and content safe zones.",
+    "css_elbow_recipe": {
+      "technique": "Two-layer mask at the elbow's intersection cell (row 1, column 1 for a top-left elbow).",
+      "outer_block": "Background is the active LCARS colour. border-top-left-radius equals outer_border_radius_px.",
+      "inner_cutout_pseudo_element": "A ::after element anchored bottom-right inside the elbow cell. Width is calc(100% - thick_spine_width_px). Height is calc(100% - thin_arm_height_px). Background is #000000. border-top-left-radius equals inner_armpit_radius_px.",
+      "check": "The coloured L that remains is thick_spine_width_px wide on the vertical leg and thin_arm_height_px tall on the horizontal leg."
+    },
+    "unit_grid_option": "Use proportional unit multiples (for example lcars-u-X for width, lcars-vu-Y for height) so buttons, gaps, and elbows align on a deterministic matrix.",
+    "reference_repositories": [
+      "https://www.thelcars.com",
+      "https://github.com/joernweissenborn/lcars"
+    ]
+  }
+}

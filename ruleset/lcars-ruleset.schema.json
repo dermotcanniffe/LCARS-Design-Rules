@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LCARS design ruleset",
+  "type": "object",
+  "required": [
+    "ruleset_meta",
+    "design_philosophy",
+    "rules",
+    "geometric_invariants",
+    "typography_and_color",
+    "layout_variants",
+    "implementation_blueprint"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "ruleset_meta": {
+      "type": "object",
+      "required": ["name", "purpose", "rule_levels"]
+    },
+    "design_philosophy": {
+      "type": "object",
+      "required": ["core_principles", "anti_patterns"],
+      "properties": {
+        "core_principles": { "type": "array", "items": { "type": "string" } },
+        "anti_patterns": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "level", "statement", "source"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Z]{3}-[0-9]{2}$" },
+          "level": { "enum": ["MUST", "SHOULD"] },
+          "statement": { "type": "string" },
+          "parameters": { "type": "object" },
+          "source": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "geometric_invariants": { "type": "object" },
+    "typography_and_color": {
+      "type": "object",
+      "required": ["typography", "palettes"],
+      "properties": {
+        "palettes": {
+          "type": "object",
+          "required": ["canvas_background", "max_colors_per_frame", "presets"],
+          "properties": {
+            "canvas_background": { "const": "#000000" },
+            "max_colors_per_frame": { "type": "integer", "minimum": 1 },
+            "presets": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "additionalProperties": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "layout_variants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "use_cases", "proportions", "structure", "template"],
+        "properties": {
+          "id": { "type": "string" },
+          "template": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "implementation_blueprint": { "type": "object" }
+  }
+}
