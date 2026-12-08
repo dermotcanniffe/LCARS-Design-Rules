@@ -25,6 +25,7 @@ Decide first whether the interface is **functional** (a person operates it) or *
    - `split_one_third_two_thirds`: control matrices or status clusters (left) beside a primary visualization (right).
    - `split_two_thirds_one_third`: primary output stream (left) beside right-anchored inspector controls (right).
    - `even_split_two_displays`: two related systems of equal weight side by side, each in its own frame.
+   - `junction_split_displays`: the same two-display idea with the frame at the seam instead of the outer edges. Use it for any split ratio when the pair should read as one frame.
    - `symmetrical_dual_bracket`: side-by-side subsystem comparisons or multi-agent monitors.
    Then pick a **profile** from `profiles`. Use `core` unless the user asks for a touch or game UI, or the target is a touch panel with small hit areas. `touch_game_ui` replaces some core values (spacing, radius, button size, gradients). Apply a profile whole and do not mix it with core values.
 2. **Pick one palette** from `typography_and_color.palettes.presets`. Count tints and shades, and leave out `#000000`. The limit is 5 for `single_hue` and `modern_accent`, and 8 for `classic_multicolor` (aim for 6 or fewer). Give each colour a meaning (idle, normal, real-time, text).

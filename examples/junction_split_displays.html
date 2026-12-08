@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LCARS JUNCTION SPLIT, TWO DISPLAYS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&display=swap" rel="stylesheet">
+<link href="lcars-base.css" rel="stylesheet">
+<!-- Colours: classic look. For the Picard look, link palette-picard.css instead. -->
+<link href="palette-classic.css" rel="stylesheet">
+<style>
+  /* Variant: junction_split_displays.
+     The frame sits at the junction between two displays, not at the outer edges.
+     Two thick spines stand back to back in the middle, one black channel apart.
+     Each spine has elbows at the top and bottom. The left spine's arms point left
+     and the right spine's arms point right, so the two sets of elbows face each
+     other across the junction. The outer edges stay open and the arms run off the
+     screen edge and end square. Outer segments are short so the arms fit when one side is narrow.
+
+     Set the split ratio with --split-l and --split-r:
+       50 / 50    1fr  1fr    (default)
+       1/3 : 2/3  1fr  2fr
+       2/3 : 1/3  2fr  1fr
+
+     Elements marked data-decor are ornament. Add class="functional" to <body> to hide them. */
+  :root { --spine: 140px; --split-l: 1fr; --split-r: 1fr; }
+  .frame {
+    display: grid;
+    grid-template-columns: minmax(0, var(--split-l)) var(--spine) var(--spine) minmax(0, var(--split-r));
+    grid-template-rows: var(--elbow-h) minmax(0, 1fr) var(--elbow-h);
+    column-gap: var(--gap);
+  }
+  /* left display: arms and content in column 1, spine and elbows in column 2 */
+  .l-top    { grid-column: 1; grid-row: 1; align-self: start; }
+  .l-bottom { grid-column: 1; grid-row: 3; align-self: end; }
+  .l-canvas { grid-column: 1; grid-row: 2; padding-right: calc(var(--r-inner) + var(--gap)); }
+  .elbow.tr { grid-column: 2; grid-row: 1; }
+  .elbow.br { grid-column: 2; grid-row: 3; }
+  .l-spine  { grid-column: 2; grid-row: 2; }
+  /* right display: spine and elbows in column 3, arms and content in column 4 */
+  .elbow.tl { grid-column: 3; grid-row: 1; }
+  .elbow.bl { grid-column: 3; grid-row: 3; }
+  .r-spine  { grid-column: 3; grid-row: 2; }
+  .r-top    { grid-column: 4; grid-row: 1; align-self: start; }
+  .r-bottom { grid-column: 4; grid-row: 3; align-self: end; }
+  .r-canvas { grid-column: 4; grid-row: 2; padding-left: calc(var(--r-inner) + var(--gap)); }
+</style>
+</head>
+<body>
+  <div class="frame">
+
+    <!-- Left display -->
+    <div class="arm l-top after-r">
+      <div class="seg w-sm"></div>
+      <div class="seg idle w-sm" data-decor></div>
+      <div class="seg grow"></div>
+      <div class="title">Subsystems</div>
+    </div>
+    <div class="elbow tr"></div>
+    <main class="canvas l-canvas">
+      <div class="numrow"><span class="num">62</span>
+        <div class="bullet"><i class="tab"></i><div class="pill active">Core</div></div></div>
+      <div class="numrow"><span class="num">48</span>
+        <div class="bullet"><i class="tab idle"></i><div class="pill">Network</div></div></div>
+      <div class="numrow"><span class="num">78</span>
+        <div class="bullet"><i class="tab data"></i><div class="pill data">Storage</div></div></div>
+      <div class="numrow" data-decor><span class="num">12</span>
+        <div class="bullet"><i class="tab main"></i><div class="pill main">Backup</div></div></div>
+      <div class="numrow" data-decor><span class="num">07</span>
+        <div class="bullet"><i class="tab idle"></i><div class="pill">Archive</div></div></div>
+    </main>
+    <nav class="stack l-spine">
+      <div class="slab active">Core</div>
+      <div class="slab">Power</div>
+      <div class="slab data" data-decor>Net</div>
+      <div class="slab fill"></div>
+    </nav>
+    <div class="elbow br"></div>
+    <div class="arm l-bottom after-r">
+      <div class="seg w-sm"></div>
+      <div class="seg idle w-sm" data-decor></div>
+      <div class="seg grow"></div>
+    </div>
+
+    <!-- Right display -->
+    <div class="elbow tl"></div>
+    <div class="arm r-top after-l">
+      <div class="title">Readings</div>
+      <div class="seg grow"></div>
+      <div class="seg idle w-sm" data-decor></div>
+      <div class="seg w-sm"></div>
+    </div>
+    <nav class="stack r-spine">
+      <div class="slab active">Load</div>
+      <div class="slab">Heat</div>
+      <div class="slab data" data-decor>Flow</div>
+      <div class="slab fill"></div>
+    </nav>
+    <main class="canvas r-canvas">
+      <div class="row"><span>Core load</span><span class="v">62%</span></div>
+      <div class="meter"><i></i><i></i><i></i><i></i><i class="off"></i><i class="off"></i></div>
+      <div class="row"><span>Network</span><span class="v">48%</span></div>
+      <div class="meter"><i></i><i></i><i></i><i class="off"></i><i class="off"></i><i class="off"></i></div>
+      <div class="row"><span>Storage</span><span class="v">78%</span></div>
+      <div class="meter"><i></i><i></i><i></i><i></i><i></i><i class="off"></i></div>
+      <div class="dots" data-decor><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+    </main>
+    <div class="elbow bl"></div>
+    <div class="arm r-bottom after-l">
+      <div class="seg grow"></div>
+      <div class="seg idle w-sm" data-decor></div>
+      <div class="seg w-sm"></div>
+    </div>
+
+  </div>
+</body>
+</html>

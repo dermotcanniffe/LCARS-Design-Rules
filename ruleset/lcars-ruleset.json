@@ -516,6 +516,7 @@
         "left_zone": "Framed by top-left and bottom-left elbows. Holds 2-3 column pill-button grids or compact telemetry tables.",
         "right_zone": "Shares top and bottom horizontal arms, or is anchored on the far right by a thin vertical rail (24px-40px) framing charts or schematics."
       },
+      "alternative_frame": "junction_split_displays",
       "template": "examples/split_one_third_two_thirds.html"
     },
     {
@@ -530,6 +531,7 @@
         "left_zone": "Standard left thick-to-thin frame holding the primary display.",
         "right_zone": "Anchored by right-facing elbows (top-right and bottom-right) with a thick right-hand button column (140px-180px) and thin arms pointing left, terminating in pill caps short of the left zone's arms."
       },
+      "alternative_frame": "junction_split_displays",
       "template": "examples/split_two_thirds_one_third.html"
     },
     {
@@ -551,7 +553,34 @@
         "divider": "One black channel between the modules. No shared spine and no border.",
         "variation": "Each module may hold a different content type, for example a map on one side and a schematic on the other."
       },
+      "alternative_frame": "junction_split_displays",
       "template": "examples/even_split_two_displays.html"
+    },
+    {
+      "id": "junction_split_displays",
+      "name": "Junction Split (Frame at the Seam Between Two Displays)",
+      "use_cases": [
+        "Two displays side by side that share one frame",
+        "A list and its detail",
+        "Two modules where the seam is the visual anchor"
+      ],
+      "proportions": {
+        "left_zone": "50% by default",
+        "right_zone": "50% by default",
+        "other_ratios": "Any ratio works. 1/3 : 2/3 and 2/3 : 1/3 are also valid. Set --split-l and --split-r in the template."
+      },
+      "structure": {
+        "frame": "The frame sits at the junction, not at the outer edges. Two thick spines stand back to back in the middle, one black channel apart.",
+        "elbows": "The left spine has top-right and bottom-right elbows with arms pointing left. The right spine has top-left and bottom-left elbows with arms pointing right. The two sets of elbows face each other across the seam (GEO-07).",
+        "outer_edges": "Open. The arms run off the screen edge and end square (GEO-03). Outer segments stay short so the arms fit when one side is narrow.",
+        "titles": "Each title sits at the end of its arm nearest the junction, so the two titles mirror each other."
+      },
+      "alternative_to": [
+        "even_split_two_displays",
+        "split_one_third_two_thirds",
+        "split_two_thirds_one_third"
+      ],
+      "template": "examples/junction_split_displays.html"
     },
     {
       "id": "symmetrical_dual_bracket",
