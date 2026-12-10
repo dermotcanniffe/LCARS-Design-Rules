@@ -38,7 +38,7 @@ Then add this to your project's `opencode.json` and start a new OpenCode session
 { "skills": ["./.lcars/adapters/opencode"] }
 ```
 
-Ask for an LCARS interface, or mention `@lcars-design`. Nothing is copied, and `git submodule update --remote .lcars` updates the skill. Adding it to a chat that is already running, a private-repository note, updating, pinning a release, and troubleshooting are in `adapters/opencode/README.md`.
+Ask for an LCARS interface, or mention `@lcars-design`. Nothing is copied, and `git submodule update --remote .lcars` updates the skill. Adding it to a chat that is already running, updating, pinning a release, and troubleshooting are in `adapters/opencode/README.md`.
 
 ### Kiro and other tools
 

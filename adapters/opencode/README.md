@@ -12,7 +12,7 @@ How it connects:
 
 This adapter is not a connection like an MCP server. OpenCode reads it as files, so the repository has to sit inside your project folder. Pasting the GitHub URL into a chat and asking OpenCode to look it up does not work, because `AGENTS.md` points to other files by relative path and needs a local copy.
 
-All commands run from your project's root folder. They fetch from GitHub, so if the repository is private, run them in your own terminal and let Git ask for your credentials. An unattended OpenCode shell may fail on that prompt.
+All commands run from your project's root folder. The repository is public, so no sign-in is needed.
 
 ### 1. Get the repository into the project at `.lcars/`
 
@@ -67,7 +67,7 @@ A relative path in `skills` resolves from the directory where OpenCode runs, not
 
 ## Adding it to a chat that is already running
 
-1. Do steps 1 to 3 above. You can ask the chat to run the clone or submodule command, unless the repository is private.
+1. Do steps 1 to 3 above. You can ask the chat to run the clone or submodule command.
 2. To use the rules at once without restarting, tell the chat: "Read `.lcars/AGENTS.md` and follow it for this task." The protocol then covers the current session, and the agent follows its links to the ruleset and templates.
 3. For the `lcars-design` skill to appear in the available skills, start a new session after editing `opencode.json`. The OpenCode docs say the skill list is rebuilt at each model step, but they do not say when the config file reloads, so a new session is the safe route.
 
