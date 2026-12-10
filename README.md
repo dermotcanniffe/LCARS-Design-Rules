@@ -20,17 +20,25 @@ A version-controlled source of LCARS visual design rules that AI agents can read
 
 ### OpenCode
 
+From your project's root folder, add the repository as `.lcars/`. In a git repository, use a submodule:
+
 ```
 git submodule add https://github.com/dermotcanniffe/LCARS-Design-Rules.git .lcars
 ```
 
-Then add this to your project's `opencode.json` and start OpenCode from the project root:
+If the project is not a git repository, clone it instead:
+
+```
+git clone https://github.com/dermotcanniffe/LCARS-Design-Rules.git .lcars
+```
+
+Then add this to your project's `opencode.json` and start a new OpenCode session from the project root:
 
 ```json
 { "skills": ["./.lcars/adapters/opencode"] }
 ```
 
-Ask for an LCARS interface, or mention `@lcars-design`. Nothing is copied, and `git submodule update --remote .lcars` updates the skill. Steps for updating, pinning a release, and troubleshooting are in `adapters/opencode/README.md`.
+Ask for an LCARS interface, or mention `@lcars-design`. Nothing is copied, and `git submodule update --remote .lcars` updates the skill. Adding it to a chat that is already running, a private-repository note, updating, pinning a release, and troubleshooting are in `adapters/opencode/README.md`.
 
 ### Kiro and other tools
 

@@ -10,24 +10,66 @@ How it connects:
 
 ## Install
 
-1. From your project root, add the repository at `.lcars/`:
+This adapter is not a connection like an MCP server. OpenCode reads it as files, so the repository has to sit inside your project folder. Pasting the GitHub URL into a chat and asking OpenCode to look it up does not work, because `AGENTS.md` points to other files by relative path and needs a local copy.
 
-   ```
-   git submodule add https://github.com/dermotcanniffe/LCARS-Design-Rules.git .lcars
-   ```
+All commands run from your project's root folder. They fetch from GitHub, so if the repository is private, run them in your own terminal and let Git ask for your credentials. An unattended OpenCode shell may fail on that prompt.
 
-2. Add the skill source to the project's `opencode.json`. If you have no `opencode.json`, copy `opencode.example.json` from this folder:
+### 1. Get the repository into the project at `.lcars/`
 
-   ```json
-   {
-     "$schema": "https://opencode.ai/config.json",
-     "skills": ["./.lcars/adapters/opencode"]
-   }
-   ```
+Choose one.
 
-   If you already have one, add only the `skills` entry. OpenCode combines `skills` arrays from every config file.
+**A submodule**, if the project is a git repository. It records the exact version and updates cleanly:
 
-3. Start OpenCode from the project root. A relative path in `skills` resolves from the directory where OpenCode runs, not from the config file's location.
+```
+git submodule add https://github.com/dermotcanniffe/LCARS-Design-Rules.git .lcars
+```
+
+**A plain clone**, if the project is not a git repository, or you do not want a submodule:
+
+```
+git clone https://github.com/dermotcanniffe/LCARS-Design-Rules.git .lcars
+```
+
+If your project is itself a git repository and you use a plain clone, add `.lcars/` to its `.gitignore` or Git will treat it as a nested repository.
+
+### 2. Check the files arrived
+
+The skill file should exist at:
+
+```
+.lcars/adapters/opencode/lcars-design/SKILL.md
+```
+
+Then run the adapter check:
+
+```
+python .lcars/tools/check_adapters.py
+```
+
+It should print `ok` for the OpenCode skill and the Kiro file.
+
+### 3. Tell OpenCode where the skill is
+
+Add the skill source to the project's `opencode.json`. If you have no `opencode.json`, copy `opencode.example.json` from this folder:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "skills": ["./.lcars/adapters/opencode"]
+}
+```
+
+If you already have one, add only the `skills` entry. OpenCode combines `skills` arrays from every config file.
+
+### 4. Start OpenCode from the project root
+
+A relative path in `skills` resolves from the directory where OpenCode runs, not from the config file's location. After you edit `opencode.json`, start a new session so the skill is registered.
+
+## Adding it to a chat that is already running
+
+1. Do steps 1 to 3 above. You can ask the chat to run the clone or submodule command, unless the repository is private.
+2. To use the rules at once without restarting, tell the chat: "Read `.lcars/AGENTS.md` and follow it for this task." The protocol then covers the current session, and the agent follows its links to the ruleset and templates.
+3. For the `lcars-design` skill to appear in the available skills, start a new session after editing `opencode.json`. The OpenCode docs say the skill list is rebuilt at each model step, but they do not say when the config file reloads, so a new session is the safe route.
 
 ## Use
 
@@ -37,8 +79,8 @@ How it connects:
 
 ## Update and pin
 
-- Update to the latest: `git submodule update --remote .lcars`, then commit the new pointer.
-- Pin a release: `git -C .lcars checkout <tag>`, then commit the pointer. Versions are git tags and GitHub Releases.
+- Update to the latest. With a submodule: `git submodule update --remote .lcars`, then commit the new pointer. With a plain clone: `git -C .lcars pull`.
+- Pin a release: `git -C .lcars checkout <tag>`. With a submodule, commit the pointer afterwards. Versions are git tags and GitHub Releases.
 - Clone a project that already uses it: `git clone --recurse-submodules <project-url>`, or `git submodule update --init` afterwards.
 
 ## Always-on rules (optional)
